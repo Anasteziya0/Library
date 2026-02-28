@@ -1,0 +1,60 @@
+﻿<Window x:Class="LibraryManagement.Views.BookMultiSelectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Выбор" Height="500" Width="700"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Инструкция - ДОБАВЛЯЕМ InstructionTextBlock -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" 
+                   x:Name="InstructionTextBlock"
+                   FontSize="14" FontWeight="Bold" Margin="5"
+                   TextWrapping="Wrap"/>
+
+        <GroupBox Grid.Row="1" Grid.Column="0" Header="Доступные" Margin="5">
+            <ListBox x:Name="AvailableListBox" 
+                     SelectionMode="Extended"
+                     Margin="5"/>
+        </GroupBox>
+
+        <StackPanel Grid.Row="1" Grid.Column="1" 
+                    VerticalAlignment="Center" 
+                    HorizontalAlignment="Center">
+            <Button Content="&gt;" Width="40" Height="30" Margin="5" 
+                    Click="AddSelected_Click" ToolTip="Добавить выбранные"/>
+            <Button Content="&gt;&gt;" Width="40" Height="30" Margin="5" 
+                    Click="AddAll_Click" ToolTip="Добавить все"/>
+            <Button Content="&lt;" Width="40" Height="30" Margin="5" 
+                    Click="RemoveSelected_Click" ToolTip="Убрать выбранные"/>
+            <Button Content="&lt;&lt;" Width="40" Height="30" Margin="5" 
+                    Click="RemoveAll_Click" ToolTip="Убрать все"/>
+        </StackPanel>
+
+        <GroupBox Grid.Row="1" Grid.Column="2" Header="Выбранные" Margin="5">
+            <ListBox x:Name="SelectedListBox" 
+                     SelectionMode="Extended"
+                     Margin="5"/>
+        </GroupBox>
+
+        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center" Margin="10">
+            <Button Content="OK" Width="80" Height="30" Margin="5" 
+                    Click="OkButton_Click" IsDefault="True"/>
+            <Button Content="Отмена" Width="80" Height="30" Margin="5" 
+                    Click="CancelButton_Click" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
